@@ -4,6 +4,24 @@ All notable changes to CTF Dispatch are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] (2026-12-14)
+
+OWASP coverage: the Arsenal now closes the common OWASP Top 10 web gaps, and the triage report
+labels web/LLM vectors with their OWASP mapping. Arsenal at 143 entries (WEB 55).
+
+### Added
+- Six WEB Arsenal entries covering OWASP Top 10 patterns that had no dedicated technique yet:
+  `nosql-injection` (A03), `path-traversal-arbitrary-file-read` (A01/A03),
+  `ssrf-cloud-metadata-credential-theft` (A10), `prototype-pollution-js` (A08),
+  `graphql-introspection-abuse` (A03/A05) and `insecure-deserialization-java-python-dotnet` (A08).
+
+### Changed
+- `agents/brainstormer.md`: the triage report now appends the OWASP mapping inline to each
+  `VECTOR HYPOTHESES` line when the vector is WEB (OWASP Top 10 2021) or LLM (OWASP LLM Top 10),
+  e.g. `SQLi auth bypass [OWASP A03: Injection]`. No new section or field; other categories are
+  left untagged since OWASP does not map to them.
+- `Arsenal/INDEX.md`: regenerated (143 entries).
+
 ## [1.0.3] (2026-11-16)
 
 Directory listing polish.

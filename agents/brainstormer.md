@@ -27,8 +27,8 @@ KNOWN:
 MISSING:
 - <information missing to be sure of the vector>
 VECTOR HYPOTHESES (most probable first):
-1. <short hypothesis>
-2. <short hypothesis>
+1. <short hypothesis> [<OWASP tag, ONLY if the vector is WEB or LLM>]
+2. <short hypothesis> [<OWASP tag, ONLY if the vector is WEB or LLM>]
 3. <short hypothesis, if any>
 SUGGESTED NEXT STEP: <2-6 technical keywords for the Arsenal search>
 ```
@@ -73,4 +73,10 @@ SUGGESTED NEXT STEP: png lsb steganography, pcap covert channel exfiltration
   not to attack, just to describe what you see.
 - If the category is ambiguous between two, list both under "LIKELY CATEGORY". Don't force a
   single choice artificially.
+- **OWASP tag on hypotheses (WEB and LLM only):** when a VECTOR HYPOTHESIS is a web or LLM vector
+  that maps to a known OWASP pattern, append the mapping inline in brackets, e.g.
+  `1. SQLi auth bypass [OWASP A03: Injection]`, `2. JWT alg:none [OWASP A07: Auth Failures]`,
+  `1. system-prompt leak [OWASP LLM01: Prompt Injection]`. Use OWASP Top 10 (2021) for WEB and
+  OWASP LLM Top 10 for LLM. Do NOT add a tag to CRYPTO/REV/PWN/FOR/JAIL/OSINT/NET/PPC/MISC/TRIVIA
+  hypotheses — OWASP does not map there; leave those lines plain. One tag per line, no new section.
 - Never jump straight to a "solution": your output is only the preprocessing for the Arsenal search.
